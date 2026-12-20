@@ -1,5 +1,5 @@
 """
-Software Timbangan TPS - pembacaan indikator CAS + tiket + laporan
+Software Timbangan AY - pembacaan indikator CAS + tiket + laporan
 Jalankan:  pip install pyserial openpyxl   lalu   python timbangan.py
 Letakkan logo.jpg di folder yang sama (opsional) agar tampil di tiket.
 """
@@ -23,8 +23,8 @@ DB_FILE = os.path.join(BASE, "timbangan.db")
 CFG_FILE = os.path.join(BASE, "config.json")
 LOGO_FILE = next((os.path.join(BASE, n) for n in ("logo.png", "logo.jpg", "logo.jpeg")
                   if os.path.exists(os.path.join(BASE, n))), "")
-NAMA_PERUSAHAAN = "TPS"          # ubah sesuai nama perusahaan
-ALAMAT = "Alamat perusahaan Anda"
+NAMA_PERUSAHAAN = "AY"          # ubah sesuai nama perusahaan
+ALAMAT = "Kendari"
 
 # ---------------------------------------------------------------- parser CAS
 NUM = re.compile(r"[-+]?\d+(?:\.\d+)?")
@@ -150,7 +150,7 @@ def cetak_tiket(row):
 h3,p{{margin:2px;text-align:center}}td{{padding:2px 4px}}table{{width:100%}}
 .big{{font-size:16px;font-weight:bold}}hr{{border:1px dashed #000}}</style></head><body>
 {'<p><img src="'+logo+'" height="50"></p>' if logo else ''}
-<h3>{NAMA_PERUSAHAAN}</h3><p>{ALAMAT}</p><hr>
+<h3>{AY_WeighScale}</h3><p>{KENDARI}</p><hr>
 <h3>TIKET TIMBANG</h3>
 <table>
 <tr><td>No. Tiket</td><td>: {row['no_tiket']}</td></tr>
@@ -182,7 +182,7 @@ def cetak_laporan(rows, judul):
     html = f"""<html><head><meta charset="utf-8"><style>body{{font-family:Arial;font-size:12px}}
 table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #444;padding:3px}}
 th{{background:#ddd}}</style></head><body>
-<h2>{NAMA_PERUSAHAAN} - LAPORAN PENIMBANGAN</h2><p>{judul}</p>
+<h2>{AY_WeighScale} - LAPORAN PENIMBANGAN</h2><p>{judul}</p>
 <table><tr><th>No Tiket</th><th>Waktu</th><th>No Polisi</th><th>Barang</th><th>Pelanggan</th>
 <th>Jenis</th><th>Bruto</th><th>Tara</th><th>Netto</th></tr>{body}
 <tr><th colspan=8 align=right>TOTAL NETTO (kg)</th><th align=right>{fmt(tot)}</th></tr></table>
