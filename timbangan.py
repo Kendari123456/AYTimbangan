@@ -21,7 +21,8 @@ else:
     BASE = os.path.dirname(os.path.abspath(__file__))
 DB_FILE = os.path.join(BASE, "timbangan.db")
 CFG_FILE = os.path.join(BASE, "config.json")
-LOGO_FILE = os.path.join(BASE, "logo.jpg")
+LOGO_FILE = next((os.path.join(BASE, n) for n in ("logo.png", "logo.jpg", "logo.jpeg")
+                  if os.path.exists(os.path.join(BASE, n))), "")
 NAMA_PERUSAHAAN = "TPS"          # ubah sesuai nama perusahaan
 ALAMAT = "Alamat perusahaan Anda"
 
@@ -136,9 +137,10 @@ def fmt(x):
 
 # ---------------------------------------------------------------- cetak
 def logo_data_uri():
-    if os.path.exists(LOGO_FILE):
+    if LOGO_FILE and os.path.exists(LOGO_FILE):
+        mime = "image/png" if LOGO_FILE.lower().endswith(".png") else "image/jpeg"
         with open(LOGO_FILE, "rb") as f:
-            return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
+            return f"data:{mime};base64," + base64.b64encode(f.read()).decode()
     return ""
 
 def cetak_tiket(row):
